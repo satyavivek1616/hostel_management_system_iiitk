@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Student Dashboard</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="dashboard-layout">
+        <header>
+            <h2>Welcome, <span th:text="${username}">Student</span></h2>
+            <a href="/logout" class="logout-btn">Logout</a>
+        </header>
+
+        <main class="grid-container">
+            <section class="card">
+                <h3>Today's Details</h3>
+                <p><strong>Mess Menu:</strong> Paneer, Roti, Rice, Dal</p>
+                <p><strong>Your Status Today:</strong> <span class="status-badge">IN</span></p>
+            </section>
+
+            <section class="card">
+                <h3>Coordinate Travel / Cab Share</h3>
+                <form action="/user/cab/search" method="POST">
+                    <input type="date" name="date" required>
+                    <input type="time" name="time" required>
+                    <input type="text" name="destination" placeholder="Destination (e.g., Airport/Station)" required>
+                    <button type="submit">Register & Find Matches</button>
+                </form>
+
+                <div class="results" th:if="${searched}">
+                    <h4>Available Pooling Matches (Within 2hr window):</h4>
+                    <ul>
+                        <li th:each="match : ${matches}">
+                            <strong th:text="${match.user.username}"></strong> is leaving for 
+                            <span th:text="${match.destination}"></span> at 
+                            <span th:text="${match.travelTime}"></span>
+                        </li>
+                    </ul>
+                    <p th:if="${#lists.isEmpty(matches)}" class="fallback">No matching co-travelers found yet within a 2-hour window.</p>
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>
